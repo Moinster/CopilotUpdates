@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Microsoft Copilot Updates</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1 id="page-title">Copilot Updates</h1>
+      <p class="tagline">Highlights from the past week</p>
+    </header>
+
+    <main class="container">
+      <section class="controls">
+        <button id="prev-week" title="Previous week" aria-label="Previous week">◀</button>
+        <div id="week-range" class="week-range" aria-live="polite"></div>
+        <div class="control-group">
+          <label for="days-lookback" class="label">Days</label>
+          <input id="days-lookback" type="number" min="1" max="180" step="1" value="7" title="Number of days to fetch when updating" aria-label="Days lookback" />
+          <button id="refresh" title="Refresh updates" aria-label="Refresh updates">⟲ Update</button>
+          <span id="last-updated" class="last-updated" aria-live="polite" title="Last updated"></span>
+        </div>
+        <button id="next-week" title="Next week" aria-label="Next week">▶</button>
+      </section>
+
+      <section id="cards" class="cards" aria-label="Copilot updates"></section>
+
+      <section id="keywords-panel" class="panel" aria-label="Keywords panel">
+        <div class="panel-header">
+          <h2>Keywords</h2>
+          <div class="panel-actions">
+            <button id="reload-keywords" title="Reload keywords from app store">Reload</button>
+            <button id="save-keywords" title="Save changes to keywords">Save</button>
+            <button id="refresh-with-keywords" title="Refresh updates using current keywords">Update</button>
+          </div>
+        </div>
+        <p class="muted">Edit the list of phrases below. Each line is a keyword or phrase used to filter updates.</p>
+        <textarea id="keywords-editor" class="keywords-editor" rows="7" spellcheck="false"></textarea>
+        <div id="keywords-status" class="keywords-status"></div>
+      </section>
+
+      <template id="card-template">
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title"></h2>
+          </div>
+          <p class="card-desc"></p>
+          <a class="card-link" target="_blank" rel="noopener noreferrer">Read more →</a>
+        </article>
+      </template>
+    </main>
+
+    <footer class="site-footer">
+      <p>Data source: Microsoft 365 Message Center / Microsoft 365 Roadmap</p>
+    </footer>
+
+    <script src="assets/js/app.js" type="module"></script>
+  </body>
+</html>

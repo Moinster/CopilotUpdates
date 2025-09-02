@@ -1,0 +1,14 @@
+# One keyword or phrase per line (case-insensitive).
+# Lines starting with # are comments.
+# The defaults below mirror the built-in list but you can change freely.
+copilot
+co-pilot
+microsoft 365 copilot
+github copilot
+copilot studio
+intelligent recap
+agents
+m365 copilot
+AI
+agent
+Excel

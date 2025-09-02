@@ -1,0 +1,698 @@
+[
+  {
+    "date": "2025-08-29",
+    "title": "(Updated) Microsoft Copilot (Microsoft 365): Add topic(s) through Copilot to your existing presentation",
+    "description": "Updated August 29, 2025: We have updated the timeline. Thank you for your patience. Microsoft PowerPoint for Mac is introducing a new Copilot capability that helps users expand their presentations by generating new topic ideas and corresponding slides. These slides will match th…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1105014"
+  },
+  {
+    "date": "2025-08-29",
+    "title": "(Updated) Enhanced Personalization via Communication Memory in Copilot",
+    "description": "Updated August 29, 2025: We have updated the content. Thank you for your patience. Disclaimer: The original message center post was published on August 1, 2025. We previously stated that this is a new feature when it is an expanded capability of the existing feature memory in Co…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1127234"
+  },
+  {
+    "date": "2025-08-28",
+    "title": "Noise suppression for dial-in participants in Teams audio conferences",
+    "description": "Updated August 28, 2025: We have updated the timeline. Thank you for your patience. Introduction Microsoft Teams is introducing noise suppression for PSTN dial-in participants in Audio Conferences. This feature automatically reduces background noise—such as traffic or keyboard s…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1135397"
+  },
+  {
+    "date": "2025-08-28",
+    "title": "Excel: Formula completion with Copilot in Excel",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=496370"
+  },
+  {
+    "date": "2025-08-28",
+    "title": "(Updated) New request and approval experience for Microsoft agents in the Microsoft 365 admin center",
+    "description": "Updated August 28, 2025: This request flow applies exclusively to agents built by Microsoft and does not extend to other agents available in the store. Introduction We’re introducing a new request and approval experience in the Microsoft 365 admin center for Microsoft agents. Th…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1134738"
+  },
+  {
+    "date": "2025-08-28",
+    "title": "(Updated) Microsoft 365 Copilot | Reference a PDF file when creating a slide with PowerPoint",
+    "description": "Updated August 28, 2025: We have updated the timeline. Thank you for your patience. Introduction We’re introducing the ability to reference a PDF file when creating a slide using Copilot in PowerPoint. This enhancement enables users to extract and reuse content from cloud-stored…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1130390"
+  },
+  {
+    "date": "2025-08-28",
+    "title": "(Updated) Microsoft 365 Copilot | PowerPoint now supports enterprise image libraries via SharePoint OAL or Templafy",
+    "description": "Updated August 28, 2025: We have updated the timeline. Thank you for your patience. Introduction Microsoft 365 Copilot in PowerPoint will soon support the use of your organization’s branded images when creating slides. By integrating enterprise assets stored in SharePoint Organi…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1120269"
+  },
+  {
+    "date": "2025-08-28",
+    "title": "(Updated) Copilot Dashboard: Updated meeting metrics for Intelligent Recap",
+    "description": "Updated June 27, 2025: We have updated the timeline below. Thank you for your patience. Copilot Dashboard users can now view metrics that reflect both summarized and recapped meeting activity, offering a more complete view of Copilot’s impact in Teams. These updates replace prev…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1085574"
+  },
+  {
+    "date": "2025-08-27",
+    "title": "Microsoft Viva: Copilot Dashboard - Broader access to M365 Copilot Chat insights",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=501581"
+  },
+  {
+    "date": "2025-08-27",
+    "title": "Microsoft Teams: Copilot Chat for Teams Chats, Channels, Calling and Meetings",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=501107"
+  },
+  {
+    "date": "2025-08-27",
+    "title": "Microsoft Purview compliance portal: Insider Risk Management - Generative AI apps activities as triggers in IRM",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=501538"
+  },
+  {
+    "date": "2025-08-27",
+    "title": "Microsoft Copilot (Microsoft 365): Updates to OneDrive file browsing experience in the Microsoft 365 Copilot app on iPad and iPhone",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=501277"
+  },
+  {
+    "date": "2025-08-27",
+    "title": "Microsoft Copilot (Microsoft 365): Copilot Chat-centered experience for creating new documents in the Microsoft 365 Copilot app on iPhone and iPad",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500632"
+  },
+  {
+    "date": "2025-08-27",
+    "title": "(Updated) Streamlined file preview experience in Microsoft 365 Copilot app for iOS",
+    "description": "Updated August 27, 2025: We have updated the content. Thank you for your patience. When this will happen:&nbsp; Updated Rollout Schedule for iPhone and iPad The first phase of this change is in-product notifications in the M365 Copilot app to encourage users who are editing docu…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1136042"
+  },
+  {
+    "date": "2025-08-27",
+    "title": "(Updated) SharePoint Agent: New Agent Link WebPart",
+    "description": "Updated August 27, 2025: We have updated the content. Thank you for your patience. Introduction We’re introducing a new SharePoint Web Part: Agent Link Web Part. This feature allows site owners to embed a clickable link to an agent on a SharePoint page that launches the configur…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1131063"
+  },
+  {
+    "date": "2025-08-27",
+    "title": "(Updated) Realtime voice is now available in M365 Copilot Chat and M365 Copilot",
+    "description": "Updated August 27, 2025: We have updated the timeline. Thank you for your patience. We’re introducing voice chats in Microsoft 365 Copilot.&nbsp; This update enables users to interact with Copilot using voice, offering a more natural, hands-free experience. Voice chat in M365 Co…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1085684"
+  },
+  {
+    "date": "2025-08-27",
+    "title": "(Updated) Microsoft Teams: Share Teams apps and agents from their profile or the Teams side panel",
+    "description": "Updated August 27, 2025: We have updated the timeline. Thank you for your patience. Coming soon: Users can share Microsoft Teams apps or agents from the app or agent profile and from the app side panel in Teams. This message applies to Teams for Windows desktop, Teams for Mac de…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1037767"
+  },
+  {
+    "date": "2025-08-27",
+    "title": "(Updated) Microsoft 365 Copilot: Access agents from the Microsoft Edge sidebar",
+    "description": "Updated August 27, 2025: We have updated the timeline. Thank you for your patience. Users will soon be able to access agents in Microsoft 365 Copilot from the Edge sidebar (on the right side of the screen) while using Copilot. This message applies to Web chat and Work chat for u…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1073071"
+  },
+  {
+    "date": "2025-08-27",
+    "title": "(Updated) Intelligent Recap Access for Multi-tenant Organization",
+    "description": "Updated August 27, 2025: We have updated the timeline. Thank you for your patience. Copilot users in a business-to-business multi-tenant organization set up can now view the intelligent meeting recap after the meeting from the resource tenant where the meeting was hosted. This m…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1084034"
+  },
+  {
+    "date": "2025-08-26",
+    "title": "Microsoft Copilot (Microsoft 365): Generative-AI skills for Create in Microsoft 365 Copilot app for Government Clouds",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=498548"
+  },
+  {
+    "date": "2025-08-25",
+    "title": "Microsoft Copilot (Microsoft 365): [Copilot Chat] Search based user RSVP status",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=499429"
+  },
+  {
+    "date": "2025-08-25",
+    "title": "Microsoft Copilot (Microsoft 365): Rich Bing web answer cards on M365 Copilot",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500865"
+  },
+  {
+    "date": "2025-08-22",
+    "title": "(Updated) Researcher is available in Word for Microsoft 365 Copilot licensed users",
+    "description": "Updated August 22, 2025: We have updated the timeline. Thank you for your patience. Starting September 8th, 2025, we’re rolling out the new Researcher agent in Microsoft Word for Microsoft 365 Copilot licensed users. This agent combines OpenAI’s deep research model with Copilot’…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1111176"
+  },
+  {
+    "date": "2025-08-22",
+    "title": "(Updated) Microsoft SharePoint: New web part for FAQs powered by Microsoft 365 Copilot",
+    "description": "Updated August 21, 2025: We have updated the timeline. Thank you for your patience. Coming soon for Microsoft SharePoint: A new web part for FAQs, to help assist content owners keep their content fresh and relevant. Powered by Microsoft 365 Copilot, this new web part can help co…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1074972"
+  },
+  {
+    "date": "2025-08-22",
+    "title": "(Updated) Microsoft PowerPoint: Use Microsoft 365 Copilot to rephrase text with natural language prompts",
+    "description": "Updated August 22, 2025: We have updated the timeline. Thank you for your patience. Microsoft PowerPoint is introducing a new capability that enables users to rephrase or rewrite text using natural language instructions via Microsoft 365 Copilot. This enhancement allows for more…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1099688"
+  },
+  {
+    "date": "2025-08-22",
+    "title": "(Updated) Microsoft Copilot in PowerPoint: Reference Loop components when creating presentations",
+    "description": "Updated August 22, 2025: We have updated the content. Thank you for your patience. Introduction We're introducing the ability to reference Microsoft Loop components (Loops/Pages) when creating presentations using Microsoft 365 Copilot in PowerPoint. This enhancement enables user…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1138789"
+  },
+  {
+    "date": "2025-08-22",
+    "title": "(Update) New Event Scheduling User Experience for Outlook and Teams",
+    "description": "Updated August 22, 2025: We have updated the content. Thank you for your patience. We’re updating the Event scheduling experience with a refreshed user interface and new Copilot capabilities to streamline meeting creation and improve usability for end users. As part of this new…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1129717"
+  },
+  {
+    "date": "2025-08-21",
+    "title": "Microsoft Copilot (Microsoft 365): [Copilot Chat] Launch the full Microsoft 365 Copilot app when using Copilot Chat in the Microsoft 365 apps",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500866"
+  },
+  {
+    "date": "2025-08-21",
+    "title": "Microsoft Copilot (Microsoft 365): Reference a Loop or Page when creating a presentation with Copilot",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500864"
+  },
+  {
+    "date": "2025-08-21",
+    "title": "(Updated) New Tools feature coming to the Microsoft Copilot Chat prompt box",
+    "description": "Updated August 21, 2025: We have updated the timeline. Thank you for your patience. Beginning mid-August 2025, we're introducing a new Tools feature in the Copilot Chat prompt box. Tools acts as a lightweight entry point into high-value, task-specific Copilot features and capabi…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1122153"
+  },
+  {
+    "date": "2025-08-21",
+    "title": "(Updated) Microsoft 365 Copilot | Reference an Excel file when creating a slide with PowerPoint",
+    "description": "Updated August 19, 2025: We have updated the content below to show as intended. Thank you for your patience. We’re introducing a new capability in Microsoft 365 Copilot for PowerPoint that allows users to reference Excel files when creating a slide. This enhancement helps users…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1130389"
+  },
+  {
+    "date": "2025-08-20",
+    "title": "Viva Engage: Public discussions now available in Workplace Search and Copilot Search",
+    "description": "Introduction We’re expanding the visibility of Viva Engage content in enterprise search experiences. Users will now be able to discover&nbsp; discussion posts from public Communities and Storylines in search results across Microsoft 365 surfaces such as Office.com , SharePoint.c…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1138788"
+  },
+  {
+    "date": "2025-08-20",
+    "title": "Outlook Mobile : Copilot Chat overlay coming to iOS and Android",
+    "description": "Introduction Outlook Mobile is introducing a new Copilot Chat overlay experience for iOS and Android devices. This enhancement allows users to interact with Copilot while continuing to use their email, calendar, and contacts. The overlay is context-aware, enabling users to ask C…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1138239"
+  },
+  {
+    "date": "2025-08-20",
+    "title": "Microsoft Viva Insights: New Power BI report for Microsoft 365 Copilot agent metrics",
+    "description": "Introduction We’re introducing the Microsoft 365 Copilot agents report , a new Power BI report available in Microsoft Viva Insights . This report provides visibility into the usage of declarative agents , which extend Microsoft 365 Copilot capabilities. It enables leaders and ad…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1138791"
+  },
+  {
+    "date": "2025-08-20",
+    "title": "Microsoft Teams: AI Workflows in Workflows app",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500379"
+  },
+  {
+    "date": "2025-08-20",
+    "title": "Microsoft Outlook: Updated Copilot Chat interface with new conversation view",
+    "description": "Introduction We’re updating the user interface for Copilot Chat in Outlook to improve usability and streamline navigation. The navigation pane will move from the right side to the left, aligning with layout patterns across Microsoft 365 apps. This update maintains access to agen…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1138240"
+  },
+  {
+    "date": "2025-08-20",
+    "title": "Microsoft 365 Copilot Chat: new service listing in Service health and Message center",
+    "description": "Introduction To improve visibility of communications related to our expanding Copilot offerings, we’re introducing a new service listing: Microsoft 365 Copilot Chat. This listing will appear in both the Service health and Message center experiences and is designed to help admini…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1138795"
+  },
+  {
+    "date": "2025-08-20",
+    "title": "(Updated) Microsoft 365 Copilot: Content Sources in Copilot Chat",
+    "description": "Updated August 20, 2025: We have updated the content. Thank you for your patience. What and Why We’re introducing a new capability that allows users with a Microsoft 365 Copilot license to scope and control Copilot Chat responses by selecting specific content sources. This enhan…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1127230"
+  },
+  {
+    "date": "2025-08-19",
+    "title": "Microsoft Copilot Studio – Upgraded support for Adaptive Cards in Copilot Studio",
+    "description": "We are announcing support for the newest version of Adaptive Cards in Copilot Studio. This functionality will reach general availability on September 30, 2025. How does this affect me? With support for the latest version of Adaptive Cards, makers in Copilot Studio will have acce…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1126842"
+  },
+  {
+    "date": "2025-08-19",
+    "title": "Microsoft Copilot (Microsoft 365): Surveys Agent helps you build, run, and analyze surveys",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=498219"
+  },
+  {
+    "date": "2025-08-19",
+    "title": "Microsoft Copilot (Microsoft 365): Admins can use MAC to pin Agents for their entire tenant or specific users or groups.",
+    "description": "Updated August 19, 2025: We have updated the timeline. Thank you for your patience. This feature allows admins to pin Copilot agents for users or groups or everyone within their tenant. This improves end-users' ability to discover new and popular agents, ensuring these agents ar…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1066941"
+  },
+  {
+    "date": "2025-08-19",
+    "title": "Dynamics 365 Sales - Sales Qualification Agent is now fully autonomous",
+    "description": "We are announcing that the Sales Qualification Agent for Dynamics 365 Sales is now fully autonomous. This updated feature is currently being rolled out to all regions and is anticipated to be available globally by August 31, 2025. How does this affect me? This feature is designe…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1137668"
+  },
+  {
+    "date": "2025-08-19",
+    "title": "AI Builder – Use your own generative AI model from Azure AI Foundry in Prompt builder in Copilot Studio.",
+    "description": "We are announcing the ability to use your own generative AI model from Azure AI Foundry in prompt builder. This feature has reached general availability. How does this affect me? With this feature, you can add your own custom models, tailored to specific business needs, directly…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1137978"
+  },
+  {
+    "date": "2025-08-19",
+    "title": "(Updated) Microsoft 365 Copilot: Search for and select Teams Chats in Context IQ to scope prompts in BizChat",
+    "description": "Updated August 19, 2025: We have updated the timeline. Thank you for your patience. With this new feature, users will be able to search for and select Teams Chats in Context IQ (CIQ) to scope their prompts in BizChat. This message is associated with Microsoft 365 Roadmap ID 4296…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1060471"
+  },
+  {
+    "date": "2025-08-18",
+    "title": "Microsoft Copilot (Microsoft 365): [Copilot Extensibility] View Index browser, schema and errors for Custom Connectors on MAC",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=498898"
+  },
+  {
+    "date": "2025-08-18",
+    "title": "Interact with SharePoint content in Teams channels using agents",
+    "description": "Introduction To enhance collaborative access to SharePoint-based knowledge, we’re introducing SharePoint agents in Microsoft Teams Channels. These agents allow users to interact with SharePoint-based knowledge through simple @mentions, allowing quick access to summaries, answers…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1137613"
+  },
+  {
+    "date": "2025-08-18",
+    "title": "Copilot Chat usage in Word, Excel, PowerPoint, and OneNote now included in Copilot Analytics",
+    "description": "Introduction We’re updating Copilot Analytics reports to include usage of Copilot Chat in Word, Excel, PowerPoint, and OneNote. This means that as users begin using Copilot Chat in these apps, their activity will automatically be reflected in the Microsoft 365 admin center and V…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1137605"
+  },
+  {
+    "date": "2025-08-16",
+    "title": "AI Builder – Review AI generated content with validation station",
+    "description": "We are announcing the ability to review AI prompts, inputs, and responses with validation station in AI Builder. This feature will reach general availability on September 15, 2025. How does this affect me? When users send feedback on AI generated content, makers use that feedbac…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1136343"
+  },
+  {
+    "date": "2025-08-16",
+    "title": "AI Builder – Process documents with Copilot prompts",
+    "description": "We are announcing the ability to use prompts in Copilot agents to extract and augment information from documents in AI Builder. This feature will reach general availability on September 15, 2025. How does this affect me? With this feature, you can extract and augment information…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1136339"
+  },
+  {
+    "date": "2025-08-16",
+    "title": "AI Builder – Enhance automated document processing with validation station",
+    "description": "We are announcing the ability to review, verify, and correct data extracted from documents before final submission or integration using the validation station in AI Builder. This feature will reach general availability on September 15, 2025. How does this affect me? With this fe…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1136342"
+  },
+  {
+    "date": "2025-08-16",
+    "title": "AI Builder - Optimize AI-driven outcomes with prompt evaluations",
+    "description": "We are announcing the ability to optimize AI-driven outcomes with prompt evaluations in AI Builder. This feature will reach general availability on September 15, 2025. How does this affect me? This feature enables you to build a test suite to check your prompt performance across…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1136345"
+  },
+  {
+    "date": "2025-08-16",
+    "title": "AI Builder - Enhance document processing efficiency with an agent",
+    "description": "We are announcing the ability to enhance document processing efficiency with an agent in AI Builder. This feature will reach general availability on September 15, 2025. How does this affect me? This feature enables you to utilize a document processing agent to enhance business w…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1136344"
+  },
+  {
+    "date": "2025-08-15",
+    "title": "Microsoft Copilot (Microsoft 365): Preview and chat with Microsoft Word, Excel, and PowerPoint files in the Microsoft 365 Copilot app on iPhone",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500631"
+  },
+  {
+    "date": "2025-08-15",
+    "title": "Microsoft 365 admin center: New usage intensity and host apps metrics available in Copilot Chat usage report",
+    "description": "Introduction To help organizations better understand how Microsoft 365 Copilot Chat is being used—especially by users without Copilot licenses—we’re introducing new usage intensity metrics in the Microsoft 365 admin center. These metrics provide visibility into prompt activity a…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1136041"
+  },
+  {
+    "date": "2025-08-15",
+    "title": "Microsoft 365 Copilot: Initiate Copilot Chat by sharing files to the Microsoft 365 Copilot app on iPhone and iPad",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500633"
+  },
+  {
+    "date": "2025-08-15",
+    "title": "Manager insights now in Viva Insights web app, with new team view for Copilot Dashboard",
+    "description": "We’re introducing a streamlined experience for managers in the Viva Insights web app , which unites new tools and insights into a single location. The changes include default- on access to a team-scoped version of the Copilot Dashboard and additional reports, along with delegati…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1136039"
+  },
+  {
+    "date": "2025-08-15",
+    "title": "Gen AI capabilities in the Create module of Microsoft 365 Copilot app coming to all Copilot Chat users",
+    "description": "We’re providing standard access to the generative AI features of Create in Microsoft 365 Copilot to users without a Microsoft 365 Copilot license, enabling all Copilot Chat users in your organization to generate images and edit visual content—such as posters, banners, infographi…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1136035"
+  },
+  {
+    "date": "2025-08-15",
+    "title": "(Updated) Microsoft Purview: New Purview Data Security Investigations (DSI) solution",
+    "description": "Updated August 14, 2025: We have updated the timeline. Thank you for your patience. Microsoft Purview Data Security Investigations (DSI) is a new AI-powered solution that enables data security teams to identify incident-related data, conduct deep content analysis, and mitigate r…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1047912"
+  },
+  {
+    "date": "2025-08-15",
+    "title": "(Updated) Microsoft 365 Copilot: The chat experience will offer better search refinement in the CIQ menu \"Files\" tab",
+    "description": "Updated August 15, 2025: We have updated the timeline. Thank you for your patience. Coming soon to the chat experience in Microsoft 365 Copilot (formerly BizChat): Users will be able to use a File type filter and People refiners&nbsp;in the CIQ menu to apply search criteria and…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1048631"
+  },
+  {
+    "date": "2025-08-14",
+    "title": "Unified conversations: Streamlined chat history view",
+    "description": "Introduction We’re introducing a unified chat history experience across Microsoft 365 that consolidates all user conversations into a single, streamlined list. This change improves discoverability and continuity by removing the need to switch between web and work contexts. For m…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1135398"
+  },
+  {
+    "date": "2025-08-14",
+    "title": "Microsoft Copilot (Microsoft 365): Copilot Chat - Session Persistence Enhancement",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500638"
+  },
+  {
+    "date": "2025-08-14",
+    "title": "60-Day Reminder: Windows 10, version 22H2 will reach end of servicing on October 14, 2025",
+    "description": "On October 14, 2025, Windows 10, version 22H2 ( Home , Pro , Enterprise , Education , and IoT Enterprise editions) will reach end of servicing. October 14, 2025 will also mark the end of support for Windows 10 2015 LTSB and Windows 10 IoT Enterprise LTSB 2015 . The October 2025…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1135159"
+  },
+  {
+    "date": "2025-08-14",
+    "title": "(Updated) Power BI Cognitive Services and Azure Machine Learning features retiring; transition to Fabric AI services",
+    "description": "Updated August 14, 2025: The retirement began on August 11, 2025, and will be complete by September 15, 2025. The retirement in August will NOT impact your current models that use these services, we will still refresh and support items until September 15&nbsp; when it will be de…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1124567"
+  },
+  {
+    "date": "2025-08-14",
+    "title": "(Updated) Microsoft Copilot: filter chat history for easier context recall",
+    "description": "Updated August 14, 2025: We have updated the timeline. Thank you for your patience. Introduction We’re introducing a new filtering capability in Microsoft Copilot that allows users to refine their view of past conversations. This enhancement helps users quickly locate relevant c…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1134741"
+  },
+  {
+    "date": "2025-08-14",
+    "title": "(Updated) Microsoft 365 Copilot can generate an audio overview of documents, meetings, and files",
+    "description": "Updated August 14, 2025: We have updated the content. Thank you for your patience. Copilot can help users engage with their content in a new and dynamic way—through audio. This new feature will enable Copilot to turn documents, meetings, and files into an audio overview, creatin…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1061100"
+  },
+  {
+    "date": "2025-08-13",
+    "title": "Microsoft Viva: Copilot Analytics - Copilot Employee Experience Outcomes Report with Viva Glint",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=496654"
+  },
+  {
+    "date": "2025-08-13",
+    "title": "Microsoft Copilot (Microsoft 365): Copilot Chat - Support for emails in ContextIQ",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500377"
+  },
+  {
+    "date": "2025-08-13",
+    "title": "Build and analyze surveys with Surveys Agent in Microsoft 365 Copilot",
+    "description": "Introduction Surveys Agent is a new Copilot agent in Microsoft 365 that helps users build, run, and analyze surveys with ease. It streamlines the entire survey lifecycle—from creation to analysis—enabling faster, insight-driven decisions with less manual effort. When this will h…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1134742"
+  },
+  {
+    "date": "2025-08-13",
+    "title": "(Updated) Microsoft Copilot in Teams: Visual Insight for intelligent recap",
+    "description": "Updated August 13, 2025: After further review we have decided not to proceed with this change at this time. We apologize for any inconvenience. Coming soon for Microsoft Copilot in Teams: Intelligent meeting recap will be able to incorporate content shared on screen into the AI-…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1115314"
+  },
+  {
+    "date": "2025-08-13",
+    "title": "(Updated) Microsoft 365 Copilot: Enhanced presentation creation quality",
+    "description": "Updated August 13, 2025: We have updated the content below to show as intended. Thank you for your patience. We’re improving the presentation creation experience in Microsoft 365 Copilot. With this update, Copilot will generate presentations with greater depth in content, narrat…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1125486"
+  },
+  {
+    "date": "2025-08-13",
+    "title": "(Updated) Microsoft 365 Copilot | New admin policy for harmful content access in Microsoft 365 Copilot",
+    "description": "Updated August 13, 2025: We have updated the content below to show as intended. Thank you for your patience. This feature is designed to support specialized roles—such as legal, investigative, or moderation teams—where exposure to sensitive content may be necessary. It enables t…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1133507"
+  },
+  {
+    "date": "2025-08-12",
+    "title": "[Copilot Extensibility] Admins can manage ownerless Copilot agents with new lifecycle controls",
+    "description": "Introduction We're introducing a new lifecycle management feature that helps admins identify and take action on ownerless agents—those created by users who have left the organization. This update improves visibility and control over agent inventory, helping maintain security and…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1134170"
+  },
+  {
+    "date": "2025-08-12",
+    "title": "Teams app versions 1.12 and earlier will no longer appear in Microsoft 365 admin center",
+    "description": "Introduction To streamline app management and reduce clutter, Teams apps with version numbers below 1.12 will be removed from the Integrated apps view in the Microsoft 365 admin center. These apps will continue to be fully visible and manageable in the Teams admin center. When t…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1134169"
+  },
+  {
+    "date": "2025-08-12",
+    "title": "Microsoft Viva: Copilot Analytics - Unified Exclusion list",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500161"
+  },
+  {
+    "date": "2025-08-12",
+    "title": "Microsoft Teams: “Summarize thread” replaces “Highlights from this conversation” in post/reply channels",
+    "description": "Introduction We're enhancing threaded channel experiences by extending the thread summarization feature to post/reply channels. This update replaces the Highlights from this conversation &nbsp;option in the More options menu &nbsp;with Summarize Thread , providing a consistent a…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1134178"
+  },
+  {
+    "date": "2025-08-12",
+    "title": "Microsoft Copilot Studio - Inactive agent sessions will now end after 15 minutes of inactivity",
+    "description": "Beginning August 4, 2025, agent sessions that have been inactive for 15 minutes will automatically be closed. Previously, these sessions were closed after 36 minutes of inactivity. How does this affect me? The automatic time-out threshold for inactive agent sessions is being red…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1134084"
+  },
+  {
+    "date": "2025-08-12",
+    "title": "Microsoft Copilot (Microsoft 365): Larger file upload support in Copilot Studio agent builder",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500375"
+  },
+  {
+    "date": "2025-08-12",
+    "title": "Microsoft 365 Copilot: Source controls for Researcher Agent",
+    "description": "Introduction We’re excited to announce the general availability (GA) of Source Controls for Researcher Agent. Beginning in late August 2025, users with Microsoft 365 Copilot licenses will be able to access Source Controls for the Researcher agent. Previously, Researcher had acce…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1134173"
+  },
+  {
+    "date": "2025-08-12",
+    "title": "Enhancement to Copilot studio agents report",
+    "description": "We’re enhancing the Copilot Studio agents report to provide more actionable insights with weekly data aggregation and active user counts per agent. These updates will help organizations monitor agent performance more frequently and make faster decisions. This message is associat…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1134179"
+  },
+  {
+    "date": "2025-08-12",
+    "title": "(Updated) Microsoft Outlook: Copilot chat now available to summarize emails for more users",
+    "description": "Updated August 12, 2025: We have updated the timeline. Thank you for your patience. Introduction We’re introducing a new way to quickly summarize email threads in Outlook using Copilot chat. With a single click, users can generate a summary of the current email conversation dire…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1124564"
+  },
+  {
+    "date": "2025-08-11",
+    "title": "Microsoft Copilot (Microsoft 365): Admin control for org-wide agent sharing",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500376"
+  },
+  {
+    "date": "2025-08-11",
+    "title": "(Updated) Researcher in Copilot Notebooks",
+    "description": "Updated August 11, 2025: We have updated the timeline. Thank you for your patience. We're expanding the capabilities of the Researcher Agent by integrating it into Copilot Notebooks. This enhancement allows users to conduct complex, multi-step research across enterprise data sou…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1099685"
+  },
+  {
+    "date": "2025-08-11",
+    "title": "(Updated) Microsoft Viva Insights: People Skills insights for analysts",
+    "description": "Updated August 11, 2025: We have updated the timeline. Thank you for your patience. Coming soon for Microsoft Viva Insights: The Skills landscape report, a new Microsoft Power BI report in the advanced insights app that introduces the skills landscape in your organization, power…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1075900"
+  },
+  {
+    "date": "2025-08-11",
+    "title": "(Updated) Microsoft Viva Insights: New prompt categories in the Microsoft Copilot Dashboard",
+    "description": "Updated August 11, 2025: We have updated the timeline. Thank you for your patience. Prompt categories will be available in Microsoft Copilot Dashboard in Microsoft Viva Insights on the web to help you understand key Copilot use cases for your organization. In Microsoft Copilot C…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1092459"
+  },
+  {
+    "date": "2025-08-11",
+    "title": "(Updated) Microsoft Edge: AI-powered History search now available",
+    "description": "Updated August 11, 2025: We have updated the timeline. Thank you for your patience. Introduction Microsoft Edge is introducing AI-powered History search to help users rediscover previously visited sites more easily. This enhanced experience uses an on-device model to understand…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1130387"
+  },
+  {
+    "date": "2025-08-08",
+    "title": "Microsoft Teams: Smart Actions and Group Chat Coachmark Features Retiring Soon",
+    "description": "Introduction We’re retiring several smart actions in Teams Chat Copilot and the Add to Group Chat Coachmark. These changes will allow us to focus development efforts on new features that help users catch up on chat content more efficiently. When this will happen We will begin ro…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1131631"
+  },
+  {
+    "date": "2025-08-08",
+    "title": "Microsoft Teams: Intelligent recap for DoD",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500242"
+  },
+  {
+    "date": "2025-08-08",
+    "title": "(Updated) Microsoft Copilot | Copilot Extensibility: Agents management moving to new Agents",
+    "description": "Updated August 8, 2025: As part of this update, the existing 1P and 3P settings that impact agents—currently found under Integrated Apps &gt; Available Apps &gt; Settings—will also be surfaced under Copilot &gt; Settings &gt; Data Access &gt; Agents. We’re improving how admins m…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1108140"
+  },
+  {
+    "date": "2025-08-08",
+    "title": "(Updated) Microsoft 365 Copilot in Viva Engage",
+    "description": "Updated August 7, 2025: We have updated the timeline. Thank you for your patience. We’re introducing the next evolution of Copilot in Engage—transforming it from a writing assistant into a personalized AI companion. This enhanced experience helps users stay informed, discover in…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1104316"
+  },
+  {
+    "date": "2025-08-07",
+    "title": "[Updated] Power Platform admin center - View usage and value metrics for Copilot agents in Power Apps",
+    "description": "We previously announced that the ability to view usage and value metrics for Copilot agents in Power Apps in the Copilot hub within the Power Platform admin center would reach general availability on June 15, 2025. This feature was delayed and started rollout to be generally ava…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1130414"
+  },
+  {
+    "date": "2025-08-07",
+    "title": "New admin policy controls for video creation and distribution in Microsoft Clipchamp and Microsoft Stream",
+    "description": "Introduction We’re introducing new admin controls for Microsoft Clipchamp and Microsoft Stream to simplify governance and enhance compliance. This update adds five new policy settings that allow administrators to manage video creation and distribution features across both platfo…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1131077"
+  },
+  {
+    "date": "2025-08-07",
+    "title": "Microsoft Outlook: Enhanced search experience with Copilot across Web, Mac, and Mobile",
+    "description": "Introduction We’re introducing Immersive Search , a new experience across Outlook for Web, Mac, iOS, Android, and the new Outlook for Windows. After performing a search, users will see an entry point to the Microsoft Copilot side pane, which presents a highly relevant, AI-genera…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1130610"
+  },
+  {
+    "date": "2025-08-07",
+    "title": "Microsoft Lens app will retire",
+    "description": "Introduction We’re retiring the Microsoft Lens mobile app for iOS and Android in a phased approach starting September 15, 2025. To continue scanning documents, we recommend using the scan capability in the Microsoft 365 Copilot app, where we will continue to invest in new featur…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1131064"
+  },
+  {
+    "date": "2025-08-07",
+    "title": "GPT-5—OpenAI’s latest generative-AI system—is now available in Microsoft 365 Copilot",
+    "description": "We are excited to announce that starting today, GPT-5—OpenAI’s AI system— begins rolling out to Copilot Chat across Microsoft 365 Copilot app endpoints. Powered by GPT-5's real-time router , Copilot selects the right model for each prompt—using a high-throughput model for quick…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1130809"
+  },
+  {
+    "date": "2025-08-06",
+    "title": "Simplifying Microsoft 365 Copilot app web experiences",
+    "description": "Based on your feedback, we’re simplifying how users access Copilot Chat on the web by consolidating entry points.&nbsp; Today, users without chat pinned in the Microsoft 365 Copilot app access Copilot Chat in a standalone experience on copilot.cloud.microsoft, while users with c…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1129706"
+  },
+  {
+    "date": "2025-08-06",
+    "title": "Security leadership in the age of constant disruption",
+    "description": "Emerging technologies including AI and agents are reshaping the cybersecurity landscape and how organizations operate. Read about five key trends in security, including AI agents that multiply risk, cyber-physical agents that expand the security perimeter, quantum computing that…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1130265"
+  },
+  {
+    "date": "2025-08-06",
+    "title": "Microsoft Viva: Copilot Dashboard - M365 Copilot Chat adoption metrics",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=499899"
+  },
+  {
+    "date": "2025-08-06",
+    "title": "Microsoft Edge:  Microsoft 365 Copilot Chat entry point in Microsoft Edge for Business",
+    "description": "Updated August 6, 2025: We have updated the timeline. Thank you for your patience. We're introducing two new ways for users to engage with Microsoft 365 Copilot directly within Microsoft Edge for Business. These entry points are designed to enhance productivity by enabling quick…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1108131"
+  },
+  {
+    "date": "2025-08-06",
+    "title": "Microsoft Copilot (Microsoft 365): Voice chat in Microsoft 365 Copilot",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=481138"
+  },
+  {
+    "date": "2025-08-06",
+    "title": "Microsoft 365 Copilot | View recent activity in Word with Dynamic Document Snapshot",
+    "description": "Introduction We’re introducing a new way to stay informed about document changes in Word. The Activity tab in the Copilot summary now provides a dynamic snapshot of recent comments and edits, helping users quickly catch up on what’s changed. When this will happen General Availab…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1130391"
+  },
+  {
+    "date": "2025-08-06",
+    "title": "Audio overviews now available for files",
+    "description": "Introduction Users can now listen to podcast-style audio overviews of PDFs, Word documents, and Notebooks—making it easier to consume content on the go. These overviews feature two-host narration and can be customized on the Create experience, including options for length, speak…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1130396"
+  },
+  {
+    "date": "2025-08-06",
+    "title": "(Updated) Introduction of secure workflow to bypass retention/legal holds on OneDrive and SharePoint",
+    "description": "Updated August 6, 2025: We have updated the timeline. Thank you for your patience. What and Why: We're introducing a new capability in Microsoft Purview Data Lifecycle Management that allows admins to bypass existing retention policies and delete content from OneDrive and ShareP…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1115304"
+  },
+  {
+    "date": "2025-08-05",
+    "title": "Sentence-Level Rewrite Suggestions Deprecation in Microsoft Word",
+    "description": "We want to inform you that the Rewrite Suggestions preview feature in Microsoft Word—previously available via right-click on selected sentences—is being deprecated and will no longer be supported after October 1, 2025 . Why This Change? The Rewrite Suggestions feature was introd…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1129729"
+  },
+  {
+    "date": "2025-08-05",
+    "title": "Remove toggle for Calendar in Teams",
+    "description": "We’re introducing the new Microsoft Teams calendar experience, designed to unify and enhance productivity across Microsoft 365. This calendar integrates familiar features with innovations like Microsoft Copilot and Microsoft Places, enabling seamless collaboration from anywhere.…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1129730"
+  },
+  {
+    "date": "2025-08-05",
+    "title": "New Copilot setting for pinning the Microsoft 365 Copilot app to the Windows Taskbar",
+    "description": "We are introducing a new Copilot setting in the Microsoft 365 admin center to make it easier for admins to pin the Microsoft 365 Copilot app to the Windows taskbar. Pinning this app to the Windows taskbar gives users easier access to Copilot Chat, Search, Agents, and more, if th…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1115982"
+  },
+  {
+    "date": "2025-08-05",
+    "title": "Microsoft Clipchamp video hub start page update",
+    "description": "Introduction We're introducing a new, streamlined Microsoft Clipchamp video hub start page experience—a single destination for video creation, discovery, and consumption. This update includes new AI-powered video consumption features designed to enhance productivity and engageme…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1129713"
+  },
+  {
+    "date": "2025-08-05",
+    "title": "(Updated) Microsoft 365 Copilot | Chat now supports new file types in search grounding",
+    "description": "Updated August 5, 2025: We have updated the timeline. Thank you for your patience. Introduction We’re expanding the file types supported in Copilot Chat to align with the Microsoft Search experience. This enhancement allows users to ground their questions in a broader range of c…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1116511"
+  },
+  {
+    "date": "2025-08-05",
+    "title": "(Updated) Microsoft 365 Copilot app for iOS and Android: Agent Store will be available",
+    "description": "Updated August 5, 2025: We have updated the timeline. Thank you for your patience. We’re expanding the Microsoft 365 Copilot mobile experience by introducing the agent store on mobile. After this rollout, users will be able to directly acquire agents from the Agent Store in the…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1092429"
+  },
+  {
+    "date": "2025-08-04",
+    "title": "Use Microsoft Copilot in Word to create, edit, and transform content directly from chat",
+    "description": "Introduction We’re introducing new capabilities in Microsoft 365 Copilot in Word that enhance how users interact with Copilot to create and refine content. These updates are designed to streamline document creation and editing through a more conversational and iterative experien…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1129126"
+  },
+  {
+    "date": "2025-08-04",
+    "title": "Microsoft Viva: Copilot Analytics - Copilot Studio agent report in Insights enhanced with autonomous agents.",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=499422"
+  },
+  {
+    "date": "2025-08-04",
+    "title": "Microsoft Copilot (Microsoft 365): Update document sections from new sources",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=497939"
+  },
+  {
+    "date": "2025-08-04",
+    "title": "Microsoft Copilot (Microsoft 365): Copilot Chat Tools Control",
+    "description": "",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=497298"
+  },
+  {
+    "date": "2025-08-04",
+    "title": "Microsoft 365 admin center: Usage reports to manage metered consumption costs for Microsoft 365 Copilot Chat (preview)",
+    "description": "Updated July 3, 2025: We have updated the timeline below. Thank you for your patience. To help you manage metered consumption costs for Microsoft 365 Copilot Chat, we will introduce a new Message consumption usage report in the Microsoft 365 admin center. The new report will giv…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1069563"
+  },
+  {
+    "date": "2025-08-04",
+    "title": "Microsoft 365 Copilot Mobile App: Removal of Apps section",
+    "description": "Beginning in early August 2025, we will remove the Apps section from the hamburger menu in the Microsoft 365 Copilot mobile app to align with Copilot. This will happen across Android and iOS devices. When this will happen This change will be deployed in phases, beginning roll ou…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1129127"
+  },
+  {
+    "date": "2025-08-04",
+    "title": "Microsoft 365 Copilot Mobile App: Bottom tabs removal and default land to Chat",
+    "description": "Starting early August, the bottom tab navigation in the Microsoft 365 Copilot mobile app will be removed and Copilot Chat will become the default experience for those who have access and have Copilot Chat pinned. Users will be able to navigate to other app experiences such as Se…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1129128"
+  },
+  {
+    "date": "2025-08-04",
+    "title": "(Updated) Outlook: Draft with Copilot Highlight & Rewrite in classic Outlook for Windows",
+    "description": "Updated May 6, 2025: We have updated the timeline below. Thank you for your patience. Now you can use Draft with Copilot to improve sections of your email draft. Highlight a specific section and then use Draft with Copilot to iterate on the text of the highlighted section. This…",
+    "url": "https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/MC1048620"
+  }
+]

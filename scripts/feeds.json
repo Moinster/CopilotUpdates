@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://www.microsoft.com/en-us/microsoft-365/RoadmapFeatureRSS?filters=Microsoft%20Copilot",
+    "label": "roadmap-copilot",
+    "assumeCopilot": true
+  },
+  {
+    "url": "https://www.microsoft.com/en-us/microsoft-365/RoadmapFeatureRSS?searchterms=copilot",
+    "label": "roadmap-search-copilot",
+    "assumeCopilot": true
+  },
+  {
+    "url": "https://techcommunity.microsoft.com/gxcuf89792/rss/board?board.id=Copilot",
+    "label": "microsoft-techcommunity-copilot",
+    "assumeCopilot": false
+  }
+]
