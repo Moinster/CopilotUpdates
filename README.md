@@ -166,34 +166,3 @@ jobs:
           git commit -m "chore: refresh updates.json" || echo "No changes"
           git push
 ```
-
----
-
-## Upload to GitHub
-
-1) Create a new repository on GitHub (without any files), and copy its HTTPS URL, e.g.: `https://github.com/<you>/<repo>.git`.
-
-2) Initialize and push from your project folder:
-```powershell
-# from the project root
-git init
-git add .
-git commit -m "feat: initial import of Copilot Updates app"
-git branch -M main
-git remote add origin https://github.com/<you>/<repo>.git
-git push -u origin main
-```
-
-3) (Optional) Add a `.gitignore` to avoid committing local env/secrets:
-```
-.venv/
-__pycache__/
-*.pyc
-.env
-```
-
-4) (Optional) Enable GitHub Pages for static hosting:
-- Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` (root).
-- Visit the Pages URL once it finishes building.
-
-Security note: never commit your `.env`. Use `.env.example` for documentation and store real secrets in GitHub Secrets if you use Actions.
