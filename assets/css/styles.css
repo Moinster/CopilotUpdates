@@ -16,6 +16,14 @@
   font-size: .95rem;
   margin-top: 6px;
 }
+
+/* Debug panel */
+.debug-groups { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.debug-group { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+.debug-group h3 { margin: 0 0 8px 0; font-size: 1rem; }
+.debug-item { color: var(--muted); margin: 0 0 6px 0; }
+.debug-item a { color: var(--accent); text-decoration: none; }
+.debug-item a:hover { color: var(--accent-2); text-decoration: underline; }
 /* Basic modern reset */
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -61,6 +69,20 @@ body {
   border-radius: 10px; padding: 8px 10px; cursor: pointer; box-shadow: var(--shadow);
 }
 .controls button:disabled { opacity: .5; cursor: not-allowed; }
+.controls .button-link { display: inline-block; text-decoration: none; border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 10px; padding: 8px 10px; box-shadow: var(--shadow); }
+.controls .button-link:hover { color: var(--accent-2); }
+/* Make all control buttons the same size */
+.controls button,
+.controls .button-link,
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  min-height: 36px;
+  line-height: 1;
+}
 .week-range {
   text-align: center; font-weight: 600; color: white; background: linear-gradient(90deg, rgba(90,162,255,.15), rgba(0,212,255,.15));
   border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; box-shadow: var(--shadow);
@@ -69,7 +91,18 @@ body {
 .control-group { display: flex; align-items: center; gap: 10px; }
 .control-group .label { color: var(--muted); font-size: .95rem; }
 .control-group input[type="number"] { width: 80px; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
+.control-group .toggle { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: .95rem; }
+.control-group .toggle input { accent-color: var(--accent); }
 .last-updated { color: var(--muted); font-size: .9rem; }
+
+/* Menu (More ▾) */
+.menu { position: relative; display: inline-block; }
+.menu-button { appearance: none; border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 10px; padding: 8px 10px; cursor: pointer; box-shadow: var(--shadow); }
+.menu-popover { position: absolute; right: 0; top: calc(100% + 6px); min-width: 240px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); padding: 10px; z-index: 10; }
+.menu-section { display: grid; gap: 8px; }
+.menu .toggle { color: var(--text); }
+.menu .toggle input { accent-color: var(--accent); }
+.menu-popover[hidden] { display: none; }
 
 .cards {
   display: grid;

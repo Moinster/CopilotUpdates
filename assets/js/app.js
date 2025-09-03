@@ -11,6 +11,10 @@ const state = {
   keywordsUpdatedAt: null,
   keywordsFileUri: null,
   days: 7,
+  blog: null,
+  uiCopilotOnly: true,
+  serverIncludeAll: false,
+  viewPastDays: false,
 };
 
 function toLocalISODate(d) {
@@ -50,6 +54,18 @@ async function loadData() {
   if (!res.ok) throw new Error('Failed to load updates.json');
   const data = await res.json();
   state.updates = Array.isArray(data) ? data : data?.items || [];
+  // try to load blog link (best-effort)
+  try {
+    const b = await fetch('data/blog.json', { cache: 'no-store' });
+    if (b.ok) {
+      const blog = await b.json();
+      state.blog = blog;
+      const a = document.getElementById('blog-link');
+      if (a && blog?.url) {
+        a.href = blog.url; a.textContent = blog.label || 'Copilot Blog'; a.style.display = '';
+      }
+    }
+  } catch {}
 }
 
 async function loadStatus() {
@@ -94,29 +110,53 @@ function renderKeywordsEditor() {
 }
 
 function filterUpdatesForWeek(updates, anchorDate) {
-  const start = startOfWeek(anchorDate);
-  const end = endOfWeek(anchorDate);
+  let start, end;
+  if (state.viewPastDays) {
+    end = new Date(); end.setHours(23,59,59,999);
+    start = new Date(end); start.setDate(end.getDate() - (state.days - 1)); start.setHours(0,0,0,0);
+  } else {
+    start = startOfWeek(anchorDate);
+    end = endOfWeek(anchorDate);
+  }
   const startStr = toLocalISODate(start);
   const endStr = toLocalISODate(end);
 
   // Include items whose date is within [start, end]
-  const inRange = updates.filter(u => {
+  let inRange = updates.filter(u => {
     if (!u.date) return false;
     const d = new Date(u.date);
     return d >= start && d <= end;
   });
 
-  return { start, end, startStr, endStr, items: inRange.sort((a,b) => new Date(b.date) - new Date(a.date)) };
+  // Optional client-side Copilot filter
+  let excluded = [];
+  if (state.uiCopilotOnly && Array.isArray(state.keywords) && state.keywords.length > 0) {
+    const pattern = new RegExp(state.keywords.map(k => `\\b${k.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&")}\\b`).join("|"), "i");
+    const kept = [];
+    for (const u of inRange) {
+      // Treat Graph-provided services/tags that include 'copilot' as explicit Copilot signals
+      const hasCopilotService = Array.isArray(u.services) && u.services.some(s => typeof s === 'string' && s.toLowerCase().includes('copilot'));
+      const hasCopilotTag = Array.isArray(u.tags) && u.tags.some(t => typeof t === 'string' && t.toLowerCase().includes('copilot'));
+      const hit = pattern.test(`${u.title || ''}\n${u.description || ''}`) || hasCopilotService || hasCopilotTag;
+      if (hit) kept.push(u); else excluded.push(u);
+    }
+    inRange = kept;
+  }
+
+  const items = inRange.sort((a,b) => new Date(b.date) - new Date(a.date));
+  const excludedSorted = excluded.sort((a,b) => new Date(b.date) - new Date(a.date));
+  return { start, end, startStr, endStr, items, excluded: excludedSorted };
 }
 
 function render() {
-  const { start, end, items } = filterUpdatesForWeek(state.updates, state.activeDate);
+  const { start, end, items, excluded } = filterUpdatesForWeek(state.updates, state.activeDate);
 
   // Title and range
   const title = document.getElementById('page-title');
   const rangeEl = document.getElementById('week-range');
-  title.textContent = `Copilot Updates: Week of ${formatRange(start, end)}`;
-  rangeEl.textContent = formatRange(start, end);
+  const label = state.viewPastDays ? `Past ${state.days} days` : `Week of ${formatRange(start, end)}`;
+  title.textContent = `Copilot Updates: ${label}`;
+  rangeEl.textContent = state.viewPastDays ? label : formatRange(start, end);
 
   // Controls state: disable Next when showing current week
   const now = new Date();
@@ -151,6 +191,55 @@ function render() {
     link.ariaLabel = `Open details for ${u.title ?? 'update'}`;
     root.appendChild(node);
   }
+
+  // Debug panel
+  renderDebugPanel(excluded);
+}
+
+function renderDebugPanel(excluded) {
+  const panel = document.getElementById('debug-panel');
+  if (!panel) return;
+  const toggle = document.getElementById('toggle-debug');
+  const groupsRoot = document.getElementById('debug-groups');
+  const note = document.getElementById('debug-note');
+  if (!toggle || !groupsRoot || !note) return;
+  const on = toggle.checked;
+  panel.style.display = on ? '' : 'none';
+  if (!on) return;
+  groupsRoot.innerHTML = '';
+  // Group by source and sample a few
+  const groups = {};
+  for (const it of excluded) {
+    const src = it.source || 'unknown';
+    (groups[src] ||= []).push(it);
+  }
+  note.textContent = `Showing up to 5 excluded items per source`;
+  if (excluded.length === 0) {
+    note.textContent = 'No excluded items in this range.';
+  }
+  const maxPer = 5;
+  const srcOrder = Object.keys(groups).sort();
+  for (const src of srcOrder) {
+    const div = document.createElement('div');
+    div.className = 'debug-group';
+    const h3 = document.createElement('h3');
+    h3.textContent = `${src} (${groups[src].length})`;
+    div.appendChild(h3);
+    for (const it of groups[src].slice(0, maxPer)) {
+      const p = document.createElement('p');
+      p.className = 'debug-item';
+      const a = document.createElement('a');
+      a.href = it.url || '#';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = it.title || '(untitled)';
+      p.appendChild(a);
+      div.appendChild(p);
+    }
+    groupsRoot.appendChild(div);
+  }
+
+  // No MC peek wiring here; handled globally in hookControls
 }
 
 function hookControls() {
@@ -175,6 +264,47 @@ function hookControls() {
       const v = Number(daysInput.value) || 7;
       state.days = Math.min(180, Math.max(1, v));
       localStorage.setItem('days-lookback', String(state.days));
+    });
+  }
+  const uiCopilotOnly = document.getElementById('ui-copilot-only');
+  if (uiCopilotOnly) {
+    const saved = localStorage.getItem('ui-copilot-only');
+    state.uiCopilotOnly = saved == null ? true : saved === 'true';
+    uiCopilotOnly.checked = state.uiCopilotOnly;
+    uiCopilotOnly.addEventListener('change', () => {
+      state.uiCopilotOnly = uiCopilotOnly.checked;
+      localStorage.setItem('ui-copilot-only', String(state.uiCopilotOnly));
+      render();
+    });
+  }
+  const serverIncludeAll = document.getElementById('server-include-all');
+  if (serverIncludeAll) {
+    const saved = localStorage.getItem('server-include-all');
+    state.serverIncludeAll = saved === 'true';
+    serverIncludeAll.checked = state.serverIncludeAll;
+    serverIncludeAll.addEventListener('change', () => {
+      state.serverIncludeAll = serverIncludeAll.checked;
+      localStorage.setItem('server-include-all', String(state.serverIncludeAll));
+    });
+  }
+  const viewMode = document.getElementById('view-mode');
+  if (viewMode) {
+    const saved = localStorage.getItem('view-past-days');
+    state.viewPastDays = saved === 'true';
+    viewMode.checked = state.viewPastDays;
+    viewMode.addEventListener('change', () => {
+      state.viewPastDays = viewMode.checked;
+      localStorage.setItem('view-past-days', String(state.viewPastDays));
+      render();
+    });
+  }
+  const toggleDebug = document.getElementById('toggle-debug');
+  if (toggleDebug) {
+    const saved = localStorage.getItem('debug-on');
+    toggleDebug.checked = saved === 'true';
+    toggleDebug.addEventListener('change', () => {
+      localStorage.setItem('debug-on', String(toggleDebug.checked));
+      render();
     });
   }
   const reloadKw = document.getElementById('reload-keywords');
@@ -219,6 +349,74 @@ function hookControls() {
   if (refreshWithKw) {
     refreshWithKw.addEventListener('click', refresh);
   }
+  // More menu logic (dropdown)
+  const menuBtn = document.getElementById('more-menu-button');
+  const menu = document.getElementById('more-menu');
+  if (menuBtn && menu) {
+    const closeMenu = () => { menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); };
+    const openMenu = () => { menu.hidden = false; menuBtn.setAttribute('aria-expanded', 'true'); };
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (menu.hidden) openMenu(); else closeMenu();
+    });
+    document.addEventListener('click', (e) => {
+      if (!menu.hidden && !menu.contains(e.target) && e.target !== menuBtn) closeMenu();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+  }
+  // MC peek wiring (always available)
+  const peekBtn = document.getElementById('mc-peek');
+  if (peekBtn) {
+    peekBtn.addEventListener('click', async () => {
+      peekBtn.disabled = true; const orig = peekBtn.textContent; peekBtn.textContent = 'Peeking…';
+      try {
+        const days = state.days ?? 7;
+        const res = await fetch(`/api/graph/peek?top=30&days=${encodeURIComponent(days)}`);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Peek failed');
+        let panel = document.getElementById('mc-peek-results');
+        if (!panel) {
+          panel = document.createElement('section');
+          panel.id = 'mc-peek-results';
+          panel.className = 'panel';
+          const cardsParent = document.querySelector('#cards');
+          const main = document.querySelector('main.container');
+          (main || document.body).insertBefore(panel, cardsParent);
+        }
+        panel.innerHTML = '';
+        const header = document.createElement('div');
+        header.className = 'panel-header';
+        const h2 = document.createElement('h2');
+        h2.textContent = `Message Center (peek): ${data.count} recent`;
+        header.appendChild(h2);
+        const close = document.createElement('button');
+        close.textContent = 'Hide';
+        close.onclick = () => { panel.remove(); };
+        header.appendChild(close);
+        panel.appendChild(header);
+        const list = document.createElement('div');
+        list.className = 'debug-groups';
+        for (const it of data.items.slice(0, 20)) {
+          const p = document.createElement('p');
+          p.className = 'debug-item';
+          const a = document.createElement('a');
+          a.href = it.id ? `https://admin.microsoft.com/AdminPortal/home#/MessageCenter/:/messages/${it.id}` : '#';
+          a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.textContent = it.title || '(untitled)';
+          p.appendChild(a);
+          const meta = document.createElement('span');
+          meta.textContent = ` — services: ${(it.services||[]).join(', ')}; tags: ${(it.tags||[]).join(', ')}`;
+          p.appendChild(meta);
+          list.appendChild(p);
+        }
+        panel.appendChild(list);
+      } catch (e) {
+        alert(e.message || String(e));
+      } finally {
+        peekBtn.textContent = orig; peekBtn.disabled = false;
+      }
+    });
+  }
 }
 
 (async function init() {
@@ -242,6 +440,9 @@ async function refresh() {
   if (btn) { btn.textContent = 'Updating…'; btn.disabled = true; }
   try {
     const params = new URLSearchParams({ days: String(state.days), graph: 'true' });
+    if (state.serverIncludeAll) {
+      params.set('includeNoncopilot', 'true');
+    }
     const resp = await fetch(`/api/updates?${params.toString()}`, { method: 'POST' });
     if (!resp.ok) throw new Error('Update failed');
     await loadData();

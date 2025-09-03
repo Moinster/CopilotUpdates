@@ -15,6 +15,8 @@ from datetime import datetime
 from pathlib import Path
 
 from flask import Flask, jsonify, request, send_from_directory
+import requests
+from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
@@ -23,6 +25,9 @@ KEYWORDS_JSON = DATA_DIR / "keywords.json"
 SCRIPTS_DIR = ROOT / "scripts"
 
 app = Flask(__name__, static_folder=None)
+
+# Load .env so Graph credentials are available when using peek
+load_dotenv(str(ROOT / ".env"))
 
 
 @app.post("/api/updates")
@@ -98,6 +103,7 @@ def api_status():
     """Return last modified timestamp and count for updates.json without mutating it."""
     updated_at = None
     count = 0
+    by_source = {}
     try:
         if DATA_FILE.exists():
             mtime = DATA_FILE.stat().st_mtime
@@ -105,7 +111,13 @@ def api_status():
             updated_at = datetime.fromtimestamp(mtime, tz=timezone.utc).isoformat()
             try:
                 items = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-                count = len(items) if isinstance(items, list) else 0
+                if isinstance(items, list):
+                    count = len(items)
+                    for it in items:
+                        src = it.get("source") or "unknown"
+                        by_source[src] = by_source.get(src, 0) + 1
+                else:
+                    count = 0
             except Exception:
                 count = 0
     except Exception:
@@ -114,7 +126,100 @@ def api_status():
         "ok": True,
         "updatedAt": updated_at,
         "count": count,
+        "bySource": by_source,
     })
+
+
+def _graph_get_token():
+    tenant = os.environ.get("GRAPH_TENANT_ID")
+    client_id = os.environ.get("GRAPH_CLIENT_ID")
+    client_secret = os.environ.get("GRAPH_CLIENT_SECRET")
+    if not (tenant and client_id and client_secret):
+        return None, "Missing GRAPH_TENANT_ID/GRAPH_CLIENT_ID/GRAPH_CLIENT_SECRET"
+    token_url = f"https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token"
+    data = {
+        "client_id": client_id,
+        "client_secret": client_secret,
+        "scope": "https://graph.microsoft.com/.default",
+        "grant_type": "client_credentials",
+    }
+    try:
+        resp = requests.post(token_url, data=data, timeout=30)
+        resp.raise_for_status()
+        tok = resp.json().get("access_token")
+        if not tok:
+            return None, "Token response missing access_token"
+        return tok, None
+    except Exception as ex:
+        return None, str(ex)
+
+
+@app.get("/api/graph/peek")
+def api_graph_peek():
+    """Return a recent slice of Message Center items without keyword filtering for debugging.
+    Query params: top (default 30), days (optional)
+    """
+    top = int(request.args.get("top", 30))
+    days = request.args.get("days")
+    try:
+        top = max(1, min(top, 200))
+    except Exception:
+        top = 30
+    token, err = _graph_get_token()
+    if not token:
+        return jsonify({"ok": False, "error": f"Graph auth failed: {err}"}), 400
+    headers = {"Authorization": f"Bearer {token}"}
+    url = f"https://graph.microsoft.com/v1.0/admin/serviceAnnouncement/messages?$top={min(top,200)}&$orderby=lastModifiedDateTime desc"
+    items = []
+    try:
+        from dateutil import parser as dateparser
+        from datetime import datetime, timedelta, timezone
+        cutoff_date = None
+        if days is not None:
+            try:
+                d = int(days)
+                now = datetime.now(timezone.utc)
+                cutoff_date = (now - timedelta(days=d)).date()
+            except Exception:
+                cutoff_date = None
+
+        pages = 0
+        while url and len(items) < top and pages < 5:
+            resp = requests.get(url, headers=headers, timeout=30)
+            resp.raise_for_status()
+            data = resp.json()
+            for m in data.get("value", []):
+                last_mod = m.get("lastModifiedDateTime")
+                start = m.get("startDateTime")
+                posted = m.get("postedDateTime")
+                d_raw = last_mod or start or posted
+                d_date = None
+                if d_raw:
+                    try:
+                        d_date = dateparser.parse(d_raw).date()
+                    except Exception:
+                        d_date = None
+                if cutoff_date is not None and d_date is not None and d_date < cutoff_date:
+                    continue
+                items.append({
+                    "id": m.get("id"),
+                    "title": m.get("title"),
+                    "services": m.get("services", []),
+                    "tags": m.get("tags", []),
+                    "lastModifiedDateTime": last_mod,
+                    "startDateTime": start,
+                    "postedDateTime": posted,
+                    "isMajorChange": m.get("isMajorChange"),
+                    "category": m.get("category"),
+                })
+                if len(items) >= top:
+                    break
+            url = data.get("@odata.nextLink")
+            pages += 1
+    except Exception as ex:
+        return jsonify({"ok": False, "error": f"Graph peek failed: {ex}"}), 500
+
+    return jsonify({"ok": True, "count": len(items), "items": items})
 
 
 

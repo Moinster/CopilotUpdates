@@ -19,6 +19,19 @@
         <div class="control-group">
           <label for="days-lookback" class="label">Days</label>
           <input id="days-lookback" type="number" min="1" max="180" step="1" value="7" title="Number of days to fetch when updating" aria-label="Days lookback" />
+          <a id="blog-link" class="button-link" href="#" target="_blank" rel="noopener" title="Open the Copilot blog" style="display:none;">Copilot Blog</a>
+          <button id="mc-peek" title="Peek recent Message Center items (Graph)">MC peek</button>
+          <div class="menu">
+            <button id="more-menu-button" class="menu-button" title="More options" aria-haspopup="true" aria-expanded="false">More ▾</button>
+            <div id="more-menu" class="menu-popover" role="menu" hidden>
+              <div class="menu-section">
+                <label class="toggle" role="menuitemcheckbox" aria-checked="false"><input id="view-mode" type="checkbox" /> Past N days</label>
+                <label class="toggle" role="menuitemcheckbox" aria-checked="true"><input id="ui-copilot-only" type="checkbox" checked /> Copilot only</label>
+                <label class="toggle" role="menuitemcheckbox" aria-checked="false"><input id="server-include-all" type="checkbox" /> Pull all (server)</label>
+                <label class="toggle" role="menuitemcheckbox" aria-checked="false"><input id="toggle-debug" type="checkbox" /> Debug</label>
+              </div>
+            </div>
+          </div>
           <button id="refresh" title="Refresh updates" aria-label="Refresh updates">⟲ Update</button>
           <span id="last-updated" class="last-updated" aria-live="polite" title="Last updated"></span>
         </div>
@@ -39,6 +52,14 @@
         <p class="muted">Edit the list of phrases below. Each line is a keyword or phrase used to filter updates.</p>
         <textarea id="keywords-editor" class="keywords-editor" rows="7" spellcheck="false"></textarea>
         <div id="keywords-status" class="keywords-status"></div>
+      </section>
+
+      <section id="debug-panel" class="panel" aria-label="Debug panel" style="display:none;">
+        <div class="panel-header">
+          <h2>Excluded items (for current week)</h2>
+        </div>
+        <p class="muted" id="debug-note"></p>
+        <div id="debug-groups" class="debug-groups"></div>
       </section>
 
       <template id="card-template">

@@ -1,14 +1,16 @@
 ## Copilot Updates
 
-A simple web app that shows Microsoft Copilot updates as flash cards, with week navigation, adjustable day lookback, and an in-page Keywords editor to control which items are included. A tiny Python server powers the “Update” button to fetch data from Microsoft 365 Roadmap, RSS sources, and optionally your tenant’s Message Center via Microsoft Graph.
+A simple web app that shows Microsoft Copilot updates as flash cards, with week navigation, adjustable day lookback, an in-page Keywords editor, and one‑click Message Center (MC) peek. A tiny Python server powers the “Update” button to fetch data from Microsoft 365 Roadmap, RSS sources, and your tenant’s Message Center via Microsoft Graph.
 
 Highlights:
-- Flash card UI filtered by the currently selected week (Mon–Sun)
+- Flash card UI filtered by the current week (Mon–Sun) or a Past N days view
 - Adjustable “Days” lookback used when fetching new updates (defaults to 7, can be 1–180)
+- One‑click “MC peek” to preview recent tenant Message Center items
+- “More ▾” dropdown with toggles for Past N days, Copilot only, Pull all (server), and Debug panel
 - Built‑in Keywords panel: edit phrases in the browser; saved to `data/keywords.json`
 - Update button runs a local API that refreshes `data/updates.json`
 - Optional Microsoft Graph integration to pull tenant‑specific Message Center posts
-- Last updated timestamp and robust de-duplication
+- Last updated timestamp and improved de‑duplication (by title, date, and source)
 
 ---
 
@@ -37,7 +39,10 @@ Highlights:
     "date": "2025-08-27",
     "title": "Short title",
     "description": "Concise description of the update",
-    "url": "https://link-to-message-center-or-roadmap"
+    "url": "https://link-to-message-center-or-roadmap",
+    "source": "message-center | roadmap-*",
+    "services": ["Microsoft Copilot (Microsoft 365)"],
+    "tags": ["New feature"]
   }
 ]
 ```
@@ -53,7 +58,8 @@ Highlights:
 
 Notes:
 - Dates are compared in your local timezone in the browser.
-- The UI filters cards by the currently selected week; the Update API uses the chosen Days lookback when fetching.
+- The UI filters cards by the current week or Past N days; the Update API uses the Days lookback when fetching.
+- For Message Center entries, `services` and `tags` may be present and are used to improve Copilot detection.
 
 ---
 
@@ -81,11 +87,22 @@ python -m http.server 5500 --directory .
 
 ## Using the app
 
-- Week navigation: ◀ ▶ switches the week shown; cards always reflect that week.
-- Days: choose how many days the Update API looks back when fetching new items (persists in your browser).
-- Update: calls `/api/updates?days=…&graph=true` and then reloads `updates.json`.
+- Week navigation: ◀ ▶ switches the week shown; cards reflect that range.
+- Days input: sets how many days the Update API looks back when fetching new items (persists locally).
+- MC peek: shows a quick list of recent Message Center items from your tenant (requires Graph creds).
+- More ▾ menu:
+  - Past N days: switches the card view from “current week” to the last N days.
+  - Copilot only (UI): filters cards in the browser using your keywords. Also keeps any MC item whose service/tag contains “copilot”.
+  - Pull all (server): asks the server to include non‑Copilot items when fetching; the UI then applies your keywords locally.
+  - Debug: shows an “Excluded items” panel for the current range to help tune keywords.
 - Keywords panel: edit phrases (one per line), click Save, then Update to refresh with the new filter.
-- Last updated: shows the file timestamp from the server.
+- Update: runs the fetcher, then reloads data.
+- Last updated: shows the timestamp from the server for `data/updates.json`.
+
+Filtering details:
+- Server-side (Graph): when not pulling all, items are included if their title/body match keywords OR their `services/tags` contain “copilot”. Items with services like “Microsoft Copilot (Microsoft 365)” are always included.
+- Client-side (UI): when “Copilot only” is ON, items are shown if title/description match keywords OR `services/tags` contain “copilot”.
+- De‑duplication keeps items unique by `(title, date, source)` to avoid cross‑source drops.
 
 ---
 
@@ -120,10 +137,11 @@ Optional Microsoft Graph Message Center:
 
 ## API (dev server)
 
-- `POST /api/updates?days=7&graph=true` → runs the fetcher and writes `data/updates.json`.
-- `GET  /api/status` → `{ ok, updatedAt, count }` based on `updates.json`.
+- `POST /api/updates?days=7&graph=true[&includeNoncopilot=true][&all=true]` → runs the fetcher and writes `data/updates.json`.
+- `GET  /api/status` → `{ ok, updatedAt, count, bySource }` based on `updates.json`.
 - `GET  /api/keywords` → `{ ok, keywords: string[], updatedAt }`.
 - `PUT  /api/keywords` → body `{ keywords: string[] }` to replace keywords.
+- `GET  /api/graph/peek?top=30&days=7` → `{ ok, count, items[] }` recent Message Center items (for debugging/peek in UI).
 
 ---
 
@@ -166,3 +184,15 @@ jobs:
           git commit -m "chore: refresh updates.json" || echo "No changes"
           git push
 ```
+
+---
+
+## Recent updates
+
+- New “MC peek” button to view recent Message Center items without enabling Debug.
+- Controls reorganized into a “More ▾” dropdown: Past N days, Copilot only, Pull all (server), Debug.
+- Improved Graph filtering: always include items with services like “Microsoft Copilot (Microsoft 365)”; also match `services/tags` containing “copilot”.
+- Client-side filter respects `services/tags` containing “copilot”.
+- De‑duplication updated to `(title, date, source)`.
+- `updates.json` now preserves `services` and `tags` for MC items.
+

@@ -46,6 +46,12 @@ COPILOT_KEYWORDS = [
 ]
 KEYWORD_RE = re.compile("|".join([rf"\b{k}\b" for k in COPILOT_KEYWORDS]), re.IGNORECASE)
 
+# Services that should always be considered Copilot-related for Graph items
+ALWAYS_INCLUDE_SERVICES = {
+    "microsoft copilot (microsoft 365)",
+    "microsoft 365 copilot",
+}
+
 
 def iso_date(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).date().isoformat()
@@ -155,16 +161,17 @@ def merge_dedupe(items):
     # Deduplicate by (title, date) primarily; keep the first occurrence
     seen = set()
     out = []
-    for it in sorted(items, key=lambda x: (x.get("date", ""), x.get("title", "")), reverse=True):
-        key = (it.get("title", ""), it.get("date", ""))
+    for it in sorted(items, key=lambda x: (x.get("date", ""), x.get("title", ""), x.get("source", "")), reverse=True):
+        key = (it.get("title", ""), it.get("date", ""), it.get("source", ""))
         if key in seen:
             continue
         seen.add(key)
-        out.append({k: it[k] for k in ("date", "title", "description", "url") if k in it})
+        # Preserve Graph metadata if present so the client can make better decisions
+        out.append({k: it[k] for k in ("date", "title", "description", "url", "source", "services", "tags") if k in it})
     return out
 
 
-def fetch_graph_message_center(max_items: int = 200):
+def fetch_graph_message_center(max_items: int = 200, include_noncopilot: bool = False):
     """Optionally fetch tenant-scoped Message Center posts via Graph if env vars provided.
     Required env: GRAPH_TENANT_ID, GRAPH_CLIENT_ID, GRAPH_CLIENT_SECRET
     App permission: ServiceMessage.Read.All (admin consent)
@@ -193,7 +200,8 @@ def fetch_graph_message_center(max_items: int = 200):
         return []
 
     headers = {"Authorization": f"Bearer {access_token}"}
-    url = f"https://graph.microsoft.com/v1.0/admin/serviceAnnouncement/messages?$top={max_items}"
+    # Order by lastModifiedDateTime to ensure we get the most recent MC items first
+    url = f"https://graph.microsoft.com/v1.0/admin/serviceAnnouncement/messages?$top={max_items}&$orderby=lastModifiedDateTime%20desc"
     items = []
     try:
         pages = 0
@@ -209,14 +217,20 @@ def fetch_graph_message_center(max_items: int = 200):
                 services_text = " \n".join(map(str, services)) if isinstance(services, (list, tuple)) else str(services)
                 tags_text = " \n".join(map(str, tags)) if isinstance(tags, (list, tuple)) else str(tags)
 
-                has_copilot = (
-                    KEYWORD_RE.search(title or "")
-                    or KEYWORD_RE.search(body_text or "")
-                    or KEYWORD_RE.search(services_text or "")
-                    or KEYWORD_RE.search(tags_text or "")
-                )
-                if not has_copilot:
-                    continue
+                if not include_noncopilot:
+                    # Relaxed rule: explicit keyword match OR any service/tag contains 'copilot'
+                    # Also explicitly include if a service name is in ALWAYS_INCLUDE_SERVICES.
+                    has_copilot = (
+                        KEYWORD_RE.search(title or "")
+                        or KEYWORD_RE.search(body_text or "")
+                        or KEYWORD_RE.search(services_text or "")
+                        or KEYWORD_RE.search(tags_text or "")
+                        or any(isinstance(s, str) and ('copilot' in s.lower()) for s in (services or []))
+                        or any(isinstance(t, str) and ('copilot' in t.lower()) for t in (tags or []))
+                        or any(isinstance(s, str) and s.lower() in ALWAYS_INCLUDE_SERVICES for s in (services or []))
+                    )
+                    if not has_copilot:
+                        continue
 
                 dt_raw = m.get("lastModifiedDateTime") or m.get("startDateTime") or m.get("postedDateTime")
                 try:
@@ -231,6 +245,8 @@ def fetch_graph_message_center(max_items: int = 200):
                     "description": normalize_text(body_text),
                     "url": url_msg,
                     "source": "message-center",
+                    "services": services,
+                    "tags": tags,
                 })
 
             url = data.get('@odata.nextLink')
@@ -282,7 +298,8 @@ def main():
     KEYWORD_RE = re.compile(pattern, re.IGNORECASE)
 
     now = datetime.now(timezone.utc)
-    cutoff = now - timedelta(days=args.days)
+    today_utc = now.date()
+    cutoff_date = (now - timedelta(days=args.days)).date()
 
     all_items = []
 
@@ -317,17 +334,17 @@ def main():
 
     # Optional: Message Center via Graph
     if args.graph:
-        mc_items = fetch_graph_message_center()
+        mc_items = fetch_graph_message_center(include_noncopilot=args.include_noncopilot)
         all_items.extend(mc_items)
 
     if not args.all:
         filtered = []
         for it in all_items:
             try:
-                d = dateparser.parse(it["date"]).astimezone(timezone.utc)
+                d_date = dateparser.parse(it["date"]).date()
             except Exception:
-                d = now
-            if d >= cutoff:
+                d_date = today_utc
+            if d_date >= cutoff_date:
                 filtered.append(it)
         all_items = filtered
 
